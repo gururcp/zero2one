@@ -222,7 +222,7 @@ p  { margin: 0 0 .75rem; color: var(--text-dim); }
   min-height: var(--tap);
   padding: .7rem 1.1rem;
   font: inherit; font-weight: 700; letter-spacing: -.01em;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 110%, white 0%), var(--accent));
+  background: linear-gradient(180deg, color-mix(in srgb, white 15%, var(--accent)), var(--accent));
   color: #00210f;
   border: none; border-radius: 14px;
   cursor: pointer; width: 100%;
@@ -240,7 +240,7 @@ p  { margin: 0 0 .75rem; color: var(--text-dim); }
   border: 1px solid var(--border); box-shadow: none;
 }
 .btn.danger {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 115%, white 0%), var(--danger));
+  background: linear-gradient(180deg, color-mix(in srgb, white 18%, var(--danger)), var(--danger));
   color: #fff;
   box-shadow: 0 8px 22px color-mix(in srgb, var(--danger) 30%, transparent);
 }
@@ -286,7 +286,7 @@ p  { margin: 0 0 .75rem; color: var(--text-dim); }
 .tab svg { width: 22px; height: 22px; transition: transform .18s ease; }
 .tab.is-active {
   color: #00210f;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 115%, white 0%), var(--accent));
+  background: linear-gradient(180deg, color-mix(in srgb, white 18%, var(--accent)), var(--accent));
 }
 .tab.is-active svg { transform: scale(1.05); }
 
@@ -385,7 +385,7 @@ p  { margin: 0 0 .75rem; color: var(--text-dim); }
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .rung.current .node {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 115%, white 0%), var(--accent));
+  background: linear-gradient(180deg, color-mix(in srgb, white 18%, var(--accent)), var(--accent));
   color: #00210f; border-color: var(--accent);
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
   animation: pulse 2s ease-in-out infinite;
@@ -462,6 +462,9 @@ p  { margin: 0 0 .75rem; color: var(--text-dim); }
 }
 .option:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
 .option input { margin-top: .2rem; accent-color: var(--accent); }
+/* Driven by the input's checked state so the highlight follows the selected option
+   without any JS class toggling. Falls back to .selected for legacy browsers. */
+.option:has(input:checked),
 .option.selected {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, var(--bg-elev));
@@ -640,6 +643,17 @@ body.in-session         { padding-bottom: 1rem; }
   background: linear-gradient(180deg, transparent, var(--bg) 60%);
 }
 .runner-actions.row2 { grid-template-columns: 1fr 1fr; }
+.runner-actions.row3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* subtle inline reset link, used inside cards */
+.linkbtn {
+  display: inline-flex; align-items: center; gap: .25rem;
+  margin-top: .75rem; padding: .35rem 0;
+  background: none; border: none;
+  color: var(--text-dim); font: inherit; font-size: .85rem; font-weight: 600;
+  cursor: pointer;
+}
+.linkbtn:hover { color: var(--accent); }
 
 /* compact next-up preview */
 .next-up {
@@ -679,7 +693,7 @@ body.in-session         { padding-bottom: 1rem; }
 }
 .cat-chip:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .cat-chip.selected {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 115%, white 0%), var(--accent));
+  background: linear-gradient(180deg, color-mix(in srgb, white 18%, var(--accent)), var(--accent));
   color: #00210f;
   border-color: var(--accent);
 }

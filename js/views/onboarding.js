@@ -98,17 +98,17 @@ function stepEquipment() {
     <p class="muted">A pull-up bar is required. Tell us what else you have so we can pick the best assistance.</p>
 
     <div class="option-group">
-      <label class="option ${e.bar ? 'selected' : ''}">
+      <label class="option">
         <input type="checkbox" id="eqBar" ${e.bar ? 'checked' : ''} disabled>
         <div><div class="opt-title">Pull-up bar &mdash; required</div>
         <div class="opt-desc">Doorway or wall-mounted, both work.</div></div>
       </label>
-      <label class="option ${e.rings ? 'selected' : ''}">
+      <label class="option">
         <input type="checkbox" id="eqRings" ${e.rings ? 'checked' : ''}>
         <div><div class="opt-title">Gymnastic rings</div>
         <div class="opt-desc">Wrist-friendly and great for ring rows + foot-assisted pull-ups.</div></div>
       </label>
-      <label class="option ${e.bands ? 'selected' : ''}">
+      <label class="option">
         <input type="checkbox" id="eqBands" ${e.bands ? 'checked' : ''}>
         <div><div class="opt-title">Resistance band(s)</div>
         <div class="opt-desc">The fastest assistance method. A medium band is ideal to start.</div></div>
@@ -219,7 +219,7 @@ function stepReview() {
 function opt(name, value, label) {
   const checked = state[name] === value;
   return `
-    <label class="option ${checked ? 'selected' : ''}">
+    <label class="option">
       <input type="radio" name="${name}" value="${value}" ${checked ? 'checked' : ''}>
       <div class="opt-title">${label}</div>
     </label>`;
@@ -228,7 +228,7 @@ function optR(name, value, label, desc) {
   const cur = currentRadioValue(name);
   const checked = String(cur) === String(value);
   return `
-    <label class="option ${checked ? 'selected' : ''}">
+    <label class="option">
       <input type="radio" name="${name}" value="${value}" ${checked ? 'checked' : ''}>
       <div>
         <div class="opt-title">${label}</div>

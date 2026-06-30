@@ -5,7 +5,7 @@
 //   • Same-origin static assets    → cache-first, populate cache on success
 //   • Cross-origin / other requests → passthrough
 
-const VERSION    = 'z2p-v1.1.1';
+const VERSION    = 'z2p-v1.2.1';
 const CACHE_NAME = `z2p-cache-${VERSION}`;
 const SHELL = [
   './',

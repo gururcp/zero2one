@@ -1,5 +1,5 @@
 // js/views/settings.js — show profile, regenerate plan, reset data
-import { storage, profile, plan } from '../storage.js';
+import { storage, profile, plan, logs } from '../storage.js';
 import { generatePlan } from '../plan.js';
 import { canInstall, isStandalone, promptInstall, onInstallAvailabilityChange } from '../pwa.js';
 import { formCheckSupported } from '../formcheck.js';
@@ -51,6 +51,18 @@ export function renderSettings(root) {
       ` : `<p class="muted">This browser does not provide camera access.</p>`}
     </section>` : ''}
 
+    ${p ? `
+    <section class="card">
+      <h2>Reset progress</h2>
+      <p class="muted">You are on <strong>W${p.cursor.week} S${p.cursor.session}</strong> of ${p.totalWeeks} weeks.</p>
+      <div class="stack">
+        <button class="btn ghost"     id="restartWeekBtn">Restart current week (W${p.cursor.week} S1)</button>
+        <button class="btn secondary" id="restartProgBtn">Restart whole program (W1 S1)</button>
+        <button class="btn danger"    id="clearLogsBtn">Clear all session logs</button>
+      </div>
+      <p class="help">Restarts only move the cursor — your plan and logged sets stay unless you clear logs.</p>
+    </section>` : ''}
+
     <section class="card">
       <h2>Your data</h2>
       <p>Profile: <strong>${u ? 'saved locally' : 'not set'}</strong>. Nothing is uploaded.</p>
@@ -64,12 +76,36 @@ export function renderSettings(root) {
 
   wireInstallButton(root);
 
-  // Reset
+  // Reset all
   root.querySelector('#resetBtn').addEventListener('click', () => {
     if (confirm('Erase all Pull-up Zero2One data on this device?')) {
       storage.clearAll();
       location.hash = '#/welcome';
     }
+  });
+
+  // Progress-reset controls (program / week / logs)
+  root.querySelector('#restartWeekBtn')?.addEventListener('click', () => {
+    const cur = plan.get();
+    if (!cur) return;
+    if (!confirm(`Restart week ${cur.cursor.week} from session 1? Your logged sets stay.`)) return;
+    cur.cursor.session = 1;
+    plan.set(cur);
+    renderSettings(root);
+  });
+  root.querySelector('#restartProgBtn')?.addEventListener('click', () => {
+    const cur = plan.get();
+    if (!cur) return;
+    if (!confirm('Restart the whole program from Week 1, Session 1? Your logged sets stay (use "Clear all session logs" to wipe them).')) return;
+    cur.cursor = { week: 1, session: 1 };
+    cur.completed = false;
+    plan.set(cur);
+    renderSettings(root);
+  });
+  root.querySelector('#clearLogsBtn')?.addEventListener('click', () => {
+    if (!confirm('Delete all logged sets and session history? This cannot be undone. Your plan and profile stay.')) return;
+    logs.clear();
+    renderSettings(root);
   });
 
   // Export
@@ -121,7 +157,7 @@ export function renderSettings(root) {
 function freqOpt(value, current, label) {
   const checked = value === current;
   return `
-    <label class="option ${checked ? 'selected' : ''}">
+    <label class="option">
       <input type="radio" name="freq" value="${value}" ${checked ? 'checked' : ''}>
       <div class="opt-title">${label}</div>
     </label>`;

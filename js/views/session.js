@@ -160,6 +160,7 @@ function drawPreview() {
   const isHold = !!ex.holdSec;
   const detail = isHold ? `${ex.sets} sets × ${ex.holdSec}s hold`
                         : `${ex.sets} sets × ${ex.reps} reps${ex.tempoSec ? ` · ${ex.tempoSec}s tempo` : ''}`;
+  const hasLogged = S.completedSets.some(c => c.exId === ex.id);
   rootEl.innerHTML = `
     ${head()}
     <section class="card">
@@ -170,13 +171,15 @@ function drawPreview() {
       ${meta.cue ? `<div class="callout ok"><div><strong>Cue.</strong> ${meta.cue}</div></div>` : ''}
       ${ex.note ? `<div class="callout"><div>${ex.note}</div></div>` : ''}
       <p class="muted" style="margin-top:.75rem"><strong>${detail}</strong> · rest ${ex.restSec || 60}s between sets</p>
-      ${setDots(ex.sets, 0, 0)}
+      ${setDots(ex.sets, S.setIdx, S.setIdx)}
+      ${hasLogged ? `<button class="linkbtn" id="resetEx" type="button">↻ Reset this exercise</button>` : ''}
     </section>
     <div class="runner-actions">
-      <button class="btn" id="startBtn">Start exercise →</button>
+      <button class="btn" id="startBtn">${S.setIdx > 0 ? `Continue — set ${S.setIdx + 1}` : 'Start exercise'} →</button>
     </div>
   `;
   rootEl.querySelector('#startBtn').addEventListener('click', startCurrentSet);
+  rootEl.querySelector('#resetEx')?.addEventListener('click', restartCurrentExercise);
 }
 
 function drawHold() {
@@ -356,13 +359,15 @@ function drawRest() {
       </div>
       ${nextUp()}
     </section>
-    <div class="runner-actions row2">
+    <div class="runner-actions row3">
+      <button class="btn ghost"     id="undoSet">↶ Undo set</button>
       <button class="btn secondary" id="add15">+15s</button>
-      <button class="btn" id="skipRest">Skip rest →</button>
+      <button class="btn"           id="skipRest">Skip rest →</button>
     </div>
   `;
   rootEl.querySelector('#skipRest').addEventListener('click', endRest);
   rootEl.querySelector('#add15').addEventListener('click', () => { S.target += 15; });
+  rootEl.querySelector('#undoSet').addEventListener('click', undoLastSet);
 
   startTimer(() => {
     S.timerSec += 1;
@@ -374,6 +379,28 @@ function drawRest() {
     if (ring) ring.style.strokeDashoffset = C * (1 - remaining / S.target);
     if (S.timerSec >= S.target) { beep(660, 160); vibrate(80); endRest(); }
   });
+}
+
+/* ---------- in-session reset helpers ---------- */
+function undoLastSet() {
+  stopTimer();
+  // pop the most recent set entry and rewind to its preview/active state
+  if (S.completedSets.length === 0) { S.phase = 'preview'; draw(); return; }
+  S.completedSets.pop();
+  S.phase = 'preview';
+  draw();
+}
+
+function restartCurrentExercise() {
+  const ex = S.session.exercises[S.exIdx];
+  if (!ex) return;
+  if (!confirm(`Reset “${exercises[ex.id]?.name || ex.id}”? Logged sets for this exercise in the current session will be discarded.`)) return;
+  stopTimer();
+  S.completedSets = S.completedSets.filter(c => c.exId !== ex.id);
+  S.setIdx = 0;
+  S.timerSec = 0;
+  S.phase = 'preview';
+  draw();
 }
 
 function endRest() {
