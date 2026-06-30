@@ -1,0 +1,21 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# VS Code workspace state (keep settings.json shared if you add one)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Node / build (none today, but future-proof)
+node_modules/
+dist/
+build/
+*.log
+
+# Local env
+.env
+.env.local

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Pull-up Zero2One — go from 0 to your first strict pull-up. Free, mobile-first, no login." />
+  <title>Pull-up Zero2One — From 0 to your first pull-up</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='10' y='18' width='44' height='4' rx='2' fill='url(%23g)'/%3E%3Ctext x='50%25' y='48' font-size='20' text-anchor='middle' fill='%23e2e8f0' font-family='ui-monospace, Menlo, monospace' font-weight='800'%3E0%E2%86%921%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='40' fill='%230b1220'/%3E%3Crect x='28' y='52' width='136' height='10' rx='5' fill='url(%23g)'/%3E%3Ctext x='50%25' y='140' font-size='62' text-anchor='middle' fill='%23e2e8f0' font-family='ui-monospace, Menlo, monospace' font-weight='800'%3E0%E2%86%921%3C/text%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zero2One" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="app-header" role="banner">
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#/home" class="brand" aria-label="Pull-up Zero2One home">
+      <span class="brand-mark" aria-hidden="true">0→1</span>
+      <span class="brand-name">Pull-up <strong>Zero2One</strong></span>
+    </a>
+    <span class="header-spacer" aria-hidden="true"></span>
+    <span id="headerStreak" class="header-streak" hidden aria-label="Current streak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 4 5 4 9a4 4 0 1 1-8 0c0-2 1-3 1-5 2 1 3 0 3-4z" fill="currentColor"/></svg>
+      <span id="headerStreakNum">0</span>
+    </span>
+  </header>
+
+  <nav id="drawer" class="drawer" aria-label="Main" hidden>
+    <ul>
+      <li><a href="#/home" data-route="home">Today</a></li>
+      <li><a href="#/plan" data-route="plan">Plan</a></li>
+      <li><a href="#/library" data-route="library">Exercise library</a></li>
+      <li><a href="#/progress" data-route="progress">Progress</a></li>
+      <li><a href="#/settings" data-route="settings">Settings</a></li>
+      <li><a href="#/about" data-route="about">About &amp; safety</a></li>
+    </ul>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+  <nav class="tabbar" aria-label="Primary">
+    <div class="tabs">
+      <a href="#/home" data-route="home" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H10v7H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <span>Today</span>
+      </a>
+      <a href="#/plan" data-route="plan" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v3H4zM4 11h16v3H4zM4 17h16v3H4z" fill="currentColor"/></svg>
+        <span>Plan</span>
+      </a>
+      <a href="#/library" data-route="library" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM14 4h6v9h-6zM14 15h6v5h-6z" fill="currentColor"/></svg>
+        <span>Library</span>
+      </a>
+      <a href="#/progress" data-route="progress" class="tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 17V9m4 8V5m4 12v-7m4 7v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Stats</span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
